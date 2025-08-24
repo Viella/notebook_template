@@ -1,0 +1,46 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "jupytext sync",
+        "type": "process",
+        "command": "uvx",
+        "args": [
+          "jupytext",
+          "--sync",
+          "${file}"
+        ],
+        "presentation": {
+          "reveal": "always"
+        },
+        "group": "build",
+        "problemMatcher": []
+      },
+      {
+        "label": "generate MD report",
+        "type": "process",
+        "command": "uv",
+        "args": [
+          "run",
+          "jupyter",
+          "nbconvert",
+          "--to",
+          "markdown",
+          "${file}",
+          "--execute",
+          "--output-dir",
+          "reports",
+          "--output",
+          "${fileBasenameNoExtension}.md"
+        ],
+        "presentation": {
+          "reveal": "always"
+        },
+        "group": {
+          "kind": "build",
+          "isDefault": true
+        },
+        "problemMatcher": []
+      }
+    ]
+  }
